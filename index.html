@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Táctica</title>
+  <link rel="stylesheet" href="style/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon"></div>
+          <span class="brand-text">Táctica</span>
+        </div>
+
+        <button class="toggle-btn" id="toggleSidebar" type="button" aria-label="Contraer menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" type="button" data-panel="formations">
+          <span class="menu-icon">F</span>
+          <span class="menu-text">Formación</span>
+        </button>
+
+        <button class="menu-item" type="button" data-panel="roster">
+          <span class="menu-icon">J</span>
+          <span class="menu-text">Jugadores</span>
+        </button>
+
+        <button class="menu-item" type="button" data-panel="settings">
+          <span class="menu-icon">C</span>
+          <span class="menu-text">Configuración</span>
+        </button>
+      </nav>
+
+      <section class="sidebar-panel active" id="formationsPanel">
+        <div class="panel-title">Formaciones</div>
+
+        <div class="formation-menu">
+          <button class="formation-option active" type="button" data-formation="4-4-2">4-4-2</button>
+          <button class="formation-option" type="button" data-formation="4-3-3">4-3-3</button>
+          <button class="formation-option" type="button" data-formation="4-2-3-1">4-2-3-1</button>
+          <button class="formation-option" type="button" data-formation="3-5-2">3-5-2</button>
+          <button class="formation-option" type="button" data-formation="3-4-3">3-4-3</button>
+          <button class="formation-option" type="button" data-formation="5-3-2">5-3-2</button>
+        </div>
+      </section>
+
+      <section class="sidebar-panel" id="rosterPanel">
+        <div class="panel-header">
+          <div class="panel-title">Jugadores</div>
+          <button class="small-action" id="newPlayerButton" type="button">Nuevo jugador</button>
+        </div>
+
+        <div class="roster-list" id="rosterList"></div>
+      </section>
+
+      <section class="sidebar-panel" id="settingsPanel">
+        <div class="panel-title">Configuración</div>
+        <p class="empty-text">Opciones futuras.</p>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <section class="pitch" id="pitch">
+        <div class="field-texture"></div>
+
+        <div class="players-layer" id="playersLayer" aria-label="Jugadores sobre la cancha"></div>
+
+        <div class="half-line"></div>
+        <div class="center-circle"></div>
+        <div class="center-spot"></div>
+
+        <div class="penalty-area top">
+          <div class="goal-area top"></div>
+          <div class="penalty-spot top"></div>
+          <div class="penalty-arc top"></div>
+        </div>
+
+        <div class="penalty-area bottom">
+          <div class="goal-area bottom"></div>
+          <div class="penalty-spot bottom"></div>
+          <div class="penalty-arc bottom"></div>
+        </div>
+
+        <div class="goal top"></div>
+        <div class="goal bottom"></div>
+
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="playerFormModal" aria-hidden="true">
+    <form class="modal" id="playerForm">
+      <div class="modal-header">
+        <h2 id="playerFormTitle">Nuevo jugador</h2>
+        <button class="modal-close" type="button" data-close-modal="playerFormModal">×</button>
+      </div>
+
+      <input type="hidden" id="playerIdInput" />
+
+      <label>
+        Nombre
+        <input id="playerNameInput" type="text" required />
+      </label>
+
+      <label>
+        Número
+        <input id="playerNumberInput" type="number" min="1" max="99" required />
+      </label>
+
+      <label>
+        Posición principal
+        <select id="playerPositionInput" required>
+          <option value="Portero">Portero</option>
+          <option value="Defensa">Defensa</option>
+          <option value="Mediocampista">Mediocampista</option>
+          <option value="Delantero">Delantero</option>
+        </select>
+      </label>
+
+      <label>
+        Edad
+        <input id="playerAgeInput" type="number" min="10" max="60" required />
+      </label>
+
+      <label>
+        Pie dominante
+        <select id="playerFootInput" required>
+          <option value="Derecho">Derecho</option>
+          <option value="Izquierdo">Izquierdo</option>
+        </select>
+      </label>
+
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close-modal="playerFormModal">Cancelar</button>
+        <button class="primary-button" type="submit">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="assignmentModal" aria-hidden="true">
+    <div class="modal assignment-modal">
+      <div class="modal-header">
+        <h2>Asignar jugador</h2>
+        <button class="modal-close" type="button" data-close-modal="assignmentModal">×</button>
+      </div>
+
+      <div class="assignment-current" id="assignmentCurrent"></div>
+      <div class="assignment-list" id="assignmentList"></div>
+
+      <div class="modal-actions">
+        <button class="danger-button" id="removeAssignmentButton" type="button">Quitar asignación</button>
+        <button class="secondary-button" type="button" data-close-modal="assignmentModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cancha.js"></script>
+</body>
+</html>
